@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>gpt.fun - Launch Your Token</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=JetBrains+Mono:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #000000;
+            --green: #39ff14;
+            --green-dim: #2acc10;
+            --white: #ffffff;
+            --gray-1: #0d0d0d;
+            --gray-2: #1a1a1a;
+            --gray-3: #262626;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Subtle grid background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(57, 255, 20, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(57, 255, 20, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Header/Navigation */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--gray-2);
+            padding: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 3rem;
+        }
+
+        .logo {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--green);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            position: relative;
+            padding: 0.5rem 1.5rem;
+            opacity: 0.7;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            opacity: 1;
+            color: var(--green);
+        }
+
+        .connect-btn {
+            background: var(--green);
+            color: var(--black);
+            border: none;
+            padding: 0.6rem 1.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-left: 1rem;
+        }
+
+        .connect-btn:hover {
+            background: var(--white);
+            transform: translateY(-1px);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 6rem 3rem 3rem 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 4rem 0 3rem 0;
+        }
+
+        .hero h1 {
+            font-family: 'Space Mono', monospace;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--white);
+            letter-spacing: -2px;
+            line-height: 1.1;
+        }
+
+        .hero h1 .highlight {
+            color: var(--green);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 0;
+            font-weight: 400;
+            max-width: 600px;
+        }
+
+        /* Stats Section */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            margin: 4rem 0;
+            background: var(--gray-2);
+            border: 1px solid var(--gray-2);
+        }
+
+        .stat-card {
+            background: var(--black);
+            padding: 2rem;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .stat-card:hover {
+            background: var(--gray-1);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--green);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        .stat-value {
+            font-family: 'Space Mono', monospace;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0;
+            margin: 3rem 0 2rem 0;
+            border-bottom: 1px solid var(--gray-2);
+        }
+
+        .tab {
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.5);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab:hover {
+            color: var(--white);
+        }
+
+        .tab.active {
+            color: var(--green);
+            border-bottom-color: var(--green);
+        }
+
+        /* Token Grid */
+        .token-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 1px;
+            background: var(--gray-2);
+            border: 1px solid var(--gray-2);
+        }
+
+        .token-card {
+            background: var(--black);
+            padding: 1.5rem;
+            transition: all 0.2s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .token-card:hover {
+            background: var(--gray-1);
+        }
+
+        .token-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--green);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .token-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .token-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .token-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gray-2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .token-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .token-info h3 {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.1rem;
+            color: var(--white);
+            margin-bottom: 0.25rem;
+            font-weight: 700;
+        }
+
+        .token-info p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .token-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin: 1.5rem 0;
+            padding: 1rem 0;
+            border-top: 1px solid var(--gray-2);
+            border-bottom: 1px solid var(--gray-2);
+        }
+
+        .token-stat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .token-stat-label {
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 0.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+        }
+
+        .token-stat-value {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .token-description {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.85rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .token-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 0.7rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid var(--gray-3);
+            background: transparent;
+            color: var(--white);
+        }
+
+        .btn:hover {
+            border-color: var(--white);
+            background: var(--gray-2);
+        }
+
+        .btn-primary {
+            background: var(--green);
+            color: var(--black);
+            border-color: var(--green);
+        }
+
+        .btn-primary:hover {
+            background: var(--white);
+            border-color: var(--white);
+        }
+
+        /* Create Token Form */
+        .create-form {
+            max-width: 900px;
+            margin: 3rem auto 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 3rem;
+        }
+
+        .form-fields {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 1rem;
+            background: var(--gray-1);
+            border: 1px solid var(--gray-2);
+            color: var(--white);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--green);
+            background: var(--black);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .form-hint {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.3);
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+
+        .image-upload-container {
+            border: 2px dashed var(--gray-2);
+            background: var(--gray-1);
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-upload-container:hover {
+            border-color: var(--green);
+            background: var(--black);
+        }
+
+        .image-upload-container.has-image {
+            padding: 0;
+        }
+
+        .upload-placeholder {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.85rem;
+        }
+
+        .upload-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.5;
+        }
+
+        #imageInput {
+            display: none;
+        }
+
+        .preview-image {
+            width: 100%;
+            height: auto;
+            display: none;
+        }
+
+        .preview-image.show {
+            display: block;
+        }
+
+        .remove-image {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: var(--black);
+            color: var(--white);
+            border: 1px solid var(--gray-2);
+            padding: 0.5rem 1rem;
+            font-size: 0.75rem;
+            cursor: pointer;
+            font-family: 'JetBrains Mono', monospace;
+            display: none;
+        }
+
+        .remove-image.show {
+            display: block;
+        }
+
+        .remove-image:hover {
+            background: var(--gray-1);
+            border-color: var(--green);
+        }
+
+        /* Token Preview Card */
+        .preview-container {
+            position: sticky;
+            top: 100px;
+        }
+
+        .preview-label {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        .token-preview {
+            background: var(--black);
+            border: 1px solid var(--gray-2);
+            padding: 1.5rem;
+        }
+
+        .token-preview .token-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .token-preview .token-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--gray-2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .token-preview .token-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .token-preview .token-info h3 {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.2rem;
+            color: var(--white);
+            margin-bottom: 0.25rem;
+            font-weight: 700;
+        }
+
+        .token-preview .token-info p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .token-preview .token-description {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.85rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            min-height: 50px;
+        }
+
+        .token-preview .token-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            padding: 1rem 0;
+            border-top: 1px solid var(--gray-2);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--green);
+            border: none;
+            color: var(--black);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 1rem;
+            grid-column: 1 / -1;
+        }
+
+        .submit-btn:hover {
+            background: var(--white);
+            transform: translateY(-1px);
+        }
+
+        /* Profile Section */
+        .profile-container {
+            max-width: 900px;
+            margin: 3rem auto 0 auto;
+        }
+
+        .profile-header {
+            background: var(--gray-1);
+            border: 1px solid var(--gray-2);
+            padding: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            background: var(--gray-2);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .profile-address {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.2rem;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            margin-top: 2rem;
+            background: var(--gray-2);
+            border: 1px solid var(--gray-2);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: rgba(255, 255, 255, 0.4);
+            background: var(--gray-1);
+            border: 1px solid var(--gray-2);
+        }
+
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .empty-state h2 {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.2rem;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state p {
+            font-size: 0.9rem;
+        }
+
+        /* Fees Section */
+        .fees-container {
+            max-width: 900px;
+            margin: 3rem auto 0 auto;
+        }
+
+        .fees-table {
+            background: var(--black);
+            border: 1px solid var(--gray-2);
+            margin-bottom: 2rem;
+        }
+
+        .fees-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 3fr;
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--gray-2);
+            transition: background 0.2s;
+        }
+
+        .fees-row:last-child {
+            border-bottom: none;
+        }
+
+        .fees-row:hover {
+            background: var(--gray-1);
+        }
+
+        .fees-row.header {
+            background: var(--gray-1);
+            font-weight: 600;
+        }
+
+        .fees-row.header:hover {
+            background: var(--gray-1);
+        }
+
+        .fees-cell {
+            font-size: 0.9rem;
+        }
+
+        .fees-cell.label {
+            color: var(--white);
+            font-weight: 500;
+        }
+
+        .fees-cell.value {
+            color: var(--green);
+            font-family: 'Space Mono', monospace;
+            font-weight: 600;
+        }
+
+        .fees-cell.description {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .fees-note {
+            background: var(--gray-1);
+            border: 1px solid var(--gray-2);
+            padding: 1.5rem;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.6;
+        }
+
+        .fees-note strong {
+            color: var(--green);
+            font-weight: 600;
+        }
+
+        /* About Section */
+        .about-container {
+            max-width: 800px;
+            margin: 3rem auto 0 auto;
+        }
+
+        .about-section {
+            background: var(--black);
+            border: 1px solid var(--gray-2);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .about-section h2 {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.4rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .about-section p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .about-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .about-section ul {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0;
+        }
+
+        .about-section li {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .about-section li::before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            color: var(--green);
+        }
+
+        .tech-spec {
+            background: var(--gray-1);
+            border-left: 2px solid var(--green);
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            font-size: 0.85rem;
+            font-family: 'Space Mono', monospace;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .create-form {
+                grid-template-columns: 1fr;
+            }
+
+            .preview-container {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 1rem 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .container {
+                padding: 5rem 1.5rem 2rem 1.5rem;
+            }
+
+            .token-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .create-form {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Hidden class for tab content */
+        .hidden {
+            display: none;
+        }
+
+        /* Smooth transitions */
+        * {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-dot"></span>
+                gpt.fun
+            </div>
+            <nav class="nav-links">
+                <a href="#home" class="nav-link active" data-tab="home">home</a>
+                <a href="#create" class="nav-link" data-tab="create">create</a>
+                <a href="#fees" class="nav-link" data-tab="fees">creator fees</a>
+                <a href="#about" class="nav-link" data-tab="about">about</a>
+                <a href="#profile" class="nav-link" data-tab="profile">profile</a>
+            </nav>
+            <button class="connect-btn">connect</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Home Tab -->
+        <div id="home-content" class="tab-content">
+            <!-- Hero Section -->
+            <section class="hero">
+                <h1>Launch tokens.<br>Trade instantly.</h1>
+                <p>Fair launch platform for memecoins. No presale, no team allocation.</p>
+            </section>
+
+            <!-- Stats Section -->
+            <section class="stats">
+                <div class="stat-card">
+                    <div class="stat-label">tokens launched</div>
+                    <div class="stat-value">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">total volume</div>
+                    <div class="stat-value">$0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">total users</div>
+                    <div class="stat-value">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">creator fees</div>
+                    <div class="stat-value">$0</div>
+                </div>
+            </section>
+
+            <!-- Tabs for filtering -->
+            <div class="tabs">
+                <button class="tab active" data-filter="all">all tokens</button>
+                <button class="tab" data-filter="trending">trending</button>
+                <button class="tab" data-filter="new">new</button>
+                <button class="tab" data-filter="completed">completed</button>
+            </div>
+
+            <!-- Token Grid -->
+            <div class="token-grid">
+                <!-- $GPTFUN Token -->
+                <div class="token-card">
+                    <div class="token-header">
+                        <div class="token-icon" style="background: var(--green); color: var(--black); font-family: 'Space Mono', monospace; font-size: 1.2rem; font-weight: 700;">GPT</div>
+                        <div class="token-info">
+                            <h3>$GPTFUN</h3>
+                            <p>platform token</p>
+                        </div>
+                    </div>
+                    <div class="token-description">
+                        Official gpt.fun platform token. Launch your memes, earn fees.
+                    </div>
+                    <div class="token-stats">
+                        <div class="token-stat">
+                            <div class="token-stat-label">status</div>
+                            <div class="token-stat-value" style="color: var(--green); font-size: 0.85rem;">coming soon</div>
+                        </div>
+                        <div class="token-stat">
+                            <div class="token-stat-label">supply</div>
+                            <div class="token-stat-value">—</div>
+                        </div>
+                        <div class="token-stat">
+                            <div class="token-stat-label">launch date</div>
+                            <div class="token-stat-value" style="font-size: 0.75rem;">TBA</div>
+                        </div>
+                        <div class="token-stat">
+                            <div class="token-stat-label">progress</div>
+                            <div class="token-stat-value">0%</div>
+                        </div>
+                    </div>
+                    <div class="token-actions">
+                        <button class="btn btn-primary" disabled style="opacity: 0.5; cursor: not-allowed;">coming soon</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Create Tab -->
+        <div id="create-content" class="tab-content hidden">
+            <section class="hero">
+                <h1>Create your token</h1>
+                <p>Launch in minutes. No coding required.</p>
+            </section>
+
+            <form class="create-form" id="tokenForm">
+                <div class="form-fields">
+                    <div class="form-group">
+                        <label class="form-label">token name</label>
+                        <input type="text" class="form-input" id="tokenName" placeholder="MoonShot Token" required>
+                        <div class="form-hint">the display name for your token</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">symbol</label>
+                        <input type="text" class="form-input" id="tokenSymbol" placeholder="MOON" maxlength="10" required>
+                        <div class="form-hint">3-10 characters, typically uppercase</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">description</label>
+                        <textarea class="form-textarea" id="tokenDescription" placeholder="describe your token..." required></textarea>
+                        <div class="form-hint">what makes your token unique?</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">token image</label>
+                        <div class="image-upload-container" id="uploadContainer">
+                            <div class="upload-placeholder" id="uploadPlaceholder">
+                                <div class="upload-icon" style="font-family: 'Space Mono', monospace; font-size: 1.5rem; font-weight: 700;">[IMG]</div>
+                                <div>click to upload image</div>
+                                <div style="font-size: 0.7rem; margin-top: 0.5rem;">jpg, png, gif (max 5mb)</div>
+                            </div>
+                            <img id="previewImage" class="preview-image" alt="Token preview">
+                            <button type="button" class="remove-image" id="removeImage">remove</button>
+                        </div>
+                        <input type="file" id="imageInput" accept="image/*">
+                        <div class="form-hint">upload a custom image for your token</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">initial supply</label>
+                        <input type="number" class="form-input" id="tokenSupply" placeholder="1000000000" required>
+                        <div class="form-hint">total number of tokens</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">creator fee (%)</label>
+                        <input type="number" class="form-input" id="tokenFee" placeholder="1" min="0" max="10" step="0.1" value="1">
+                        <div class="form-hint">fee earned from each trade (0-10%)</div>
+                    </div>
+                </div>
+
+                <div class="preview-container">
+                    <div class="preview-label">preview</div>
+                    <div class="token-preview">
+                        <div class="token-header">
+                            <div class="token-icon" id="previewIcon">
+                                <span id="previewIconContent" style="font-family: 'Space Mono', monospace; font-size: 0.9rem; font-weight: 700; color: rgba(255,255,255,0.3);">IMG</span>
+                                <img id="previewIconImage" style="display: none;" alt="Token icon">
+                            </div>
+                            <div class="token-info">
+                                <h3 id="previewName">YOUR TOKEN</h3>
+                                <p id="previewCreator">by you</p>
+                            </div>
+                        </div>
+                        <div class="token-description" id="previewDescription">
+                            your token description will appear here...
+                        </div>
+                        <div class="token-stats">
+                            <div class="token-stat">
+                                <div class="token-stat-label">supply</div>
+                                <div class="token-stat-value" id="previewSupply">—</div>
+                            </div>
+                            <div class="token-stat">
+                                <div class="token-stat-label">creator fee</div>
+                                <div class="token-stat-value" id="previewFee">1%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">launch token</button>
+            </form>
+        </div>
+
+        <!-- Creator Fees Tab -->
+        <div id="fees-content" class="tab-content hidden">
+            <section class="hero">
+                <h1>Creator fees</h1>
+                <p>Transparent fee structure for all token launches</p>
+            </section>
+
+            <div class="fees-container">
+                <div class="fees-table">
+                    <div class="fees-row header">
+                        <div class="fees-cell">fee type</div>
+                        <div class="fees-cell">rate</div>
+                        <div class="fees-cell">description</div>
+                    </div>
+                    <div class="fees-row">
+                        <div class="fees-cell label">creator fee</div>
+                        <div class="fees-cell value">0-10%</div>
+                        <div class="fees-cell description">customizable fee earned by token creator on each trade. set during token creation.</div>
+                    </div>
+                    <div class="fees-row">
+                        <div class="fees-cell label">platform fee</div>
+                        <div class="fees-cell value">1%</div>
+                        <div class="fees-cell description">flat platform fee on all trades. supports infrastructure and development.</div>
+                    </div>
+                    <div class="fees-row">
+                        <div class="fees-cell label">max dev buy</div>
+                        <div class="fees-cell value">0.1 SOL</div>
+                        <div class="fees-cell description">maximum developer initial purchase limit to ensure fair distribution.</div>
+                    </div>
+                    <div class="fees-row">
+                        <div class="fees-cell label">liquidity provision</div>
+                        <div class="fees-cell value">automatic</div>
+                        <div class="fees-cell description">automated liquidity pool creation ensures immediate trading capability.</div>
+                    </div>
+                </div>
+
+                <div class="fees-note">
+                    <strong>Fair launch guarantee:</strong> all tokens launch with equal conditions. our ChatGPT-powered system analyzes transaction bundles and snipe attempts in real-time, implementing anti-bot measures to prevent front-running. every launch includes a 0.1 SOL maximum developer purchase, ensuring no creator advantage at launch. this creates a level playing field where all participants have equal opportunity from block zero.
+                </div>
+
+                <div class="fees-note" style="margin-top: 1rem;">
+                    <strong>fee distribution:</strong> creator fees are automatically distributed to token creators on every transaction. platform fees support ongoing development, security audits, and infrastructure costs. all fee structures are immutable once a token is deployed.
+                </div>
+            </div>
+        </div>
+
+        <!-- About Tab -->
+        <div id="about-content" class="tab-content hidden">
+            <section class="hero">
+                <h1>About gpt.fun</h1>
+                <p>The first ChatGPT-powered memecoin launchpad</p>
+            </section>
+
+            <div class="about-container">
+                <div class="about-section">
+                    <h2>our technology</h2>
+                    <p>gpt.fun is the first ChatGPT-powered launchpad for memecoins, built to eliminate unfair advantages at token launch. we trained a custom ChatGPT model to analyze transaction bundles, snipe attempts, and token deployment patterns in real-time.</p>
+                    <p>our system monitors on-chain activity and identifies suspicious transaction patterns before they execute. by analyzing bundle composition, transaction ordering, and historical sniper wallet behavior, our AI proactively prevents front-running and coordinated buying attacks.</p>
+                    <div class="tech-spec">
+                        TECHNICAL IMPLEMENTATION: real-time mempool analysis / bundle detection algorithms / wallet reputation scoring / automated MEV protection / transaction ordering validation
+                    </div>
+                </div>
+
+                <div class="about-section">
+                    <h2>fair launch mechanics</h2>
+                    <p>every token launched on gpt.fun operates under strict fair launch conditions:</p>
+                    <ul>
+                        <li>0.1 SOL maximum developer initial purchase enforced at contract level</li>
+                        <li>automated anti-snipe protection prevents bundle attacks</li>
+                        <li>equal opportunity launch window for all participants</li>
+                        <li>transparent fee structure with no hidden allocations</li>
+                        <li>automatic liquidity pool creation at deployment</li>
+                        <li>immutable token parameters post-launch</li>
+                    </ul>
+                    <p>our ChatGPT model continuously monitors each launch, flagging and blocking suspicious activity patterns. this ensures that every participant, from the first buyer to the hundredth, has equal opportunity to participate fairly.</p>
+                </div>
+
+                <div class="about-section">
+                    <h2>technical specifications</h2>
+                    <div class="tech-spec">
+                        BLOCKCHAIN: Solana / LANGUAGE: Rust (Anchor Framework) / AI MODEL: fine-tuned GPT-4 for transaction analysis / ANTI-BOT: custom MEV protection layer / LIQUIDITY: Raydium automated pool creation / MAX DEV BUY: 0.1 SOL hard cap / FEE STRUCTURE: 1% platform + 0-10% creator customizable
+                    </div>
+                    <p>all smart contracts are open source and verified. token deployments are permissionless but protected. our infrastructure processes thousands of transactions per second while maintaining sub-100ms response times for snipe detection.</p>
+                </div>
+
+                <div class="about-section">
+                    <h2>why gpt.fun</h2>
+                    <p>traditional memecoin launches suffer from systematic unfairness. insiders, bots, and sophisticated traders exploit millisecond advantages to front-run legitimate participants. this creates a hostile environment where average users lose consistently.</p>
+                    <p>we built gpt.fun to solve this problem. by leveraging advanced AI analysis and strict on-chain enforcement, we ensure every launch is fair from block zero. no more insider advantages, no more front-running, no more coordinated snipes.</p>
+                    <p>our mission is simple: democratize memecoin launches through technology. every user deserves a fair shot.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Tab -->
+        <div id="profile-content" class="tab-content hidden">
+            <section class="hero">
+                <h1>Your profile</h1>
+                <p>Track tokens and earnings</p>
+            </section>
+
+            <div class="profile-container">
+                <div class="profile-header">
+                    <div class="profile-avatar" style="font-family: 'Space Mono', monospace; font-size: 2rem; font-weight: 700; color: rgba(255,255,255,0.3);">USER</div>
+                    <div class="profile-address">connect wallet to view profile</div>
+                    
+                    <div class="profile-stats">
+                        <div class="stat-card">
+                            <div class="stat-label">tokens created</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">fees earned</div>
+                            <div class="stat-value">$0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">portfolio</div>
+                            <div class="stat-value">$0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="empty-state">
+                    <div class="empty-state-icon">—</div>
+                    <h2>no tokens yet</h2>
+                    <p>connect your wallet to start creating</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab Navigation
+        const navLinks = document.querySelectorAll('.nav-link');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const tabName = link.dataset.tab;
+                
+                tabContents.forEach(content => {
+                    content.classList.add('hidden');
+                });
+
+                document.getElementById(`${tabName}-content`).classList.remove('hidden');
+
+                navLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+
+        // Token Filter Tabs
+        const filterTabs = document.querySelectorAll('.tabs .tab');
+        filterTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                filterTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+            });
+        });
+
+        // Image Upload
+        const uploadContainer = document.getElementById('uploadContainer');
+        const imageInput = document.getElementById('imageInput');
+        const previewImage = document.getElementById('previewImage');
+        const removeImageBtn = document.getElementById('removeImage');
+        const uploadPlaceholder = document.getElementById('uploadPlaceholder');
+        const previewIconImage = document.getElementById('previewIconImage');
+        const previewIconContent = document.getElementById('previewIconContent');
+
+        let uploadedImageData = null;
+
+        uploadContainer.addEventListener('click', (e) => {
+            if (e.target !== removeImageBtn) {
+                imageInput.click();
+            }
+        });
+
+        imageInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                // Check file size (5MB limit)
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('Image size must be less than 5MB');
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    uploadedImageData = event.target.result;
+                    previewImage.src = uploadedImageData;
+                    previewImage.classList.add('show');
+                    uploadPlaceholder.style.display = 'none';
+                    removeImageBtn.classList.add('show');
+                    uploadContainer.classList.add('has-image');
+
+                    // Update preview card
+                    previewIconImage.src = uploadedImageData;
+                    previewIconImage.style.display = 'block';
+                    previewIconContent.style.display = 'none';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        removeImageBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            uploadedImageData = null;
+            previewImage.src = '';
+            previewImage.classList.remove('show');
+            uploadPlaceholder.style.display = 'block';
+            removeImageBtn.classList.remove('show');
+            uploadContainer.classList.remove('has-image');
+            imageInput.value = '';
+
+            // Update preview card - show text placeholder
+            previewIconImage.style.display = 'none';
+            previewIconContent.style.display = 'block';
+            previewIconContent.textContent = 'IMG';
+        });
+
+        // Live Preview Updates
+        const tokenName = document.getElementById('tokenName');
+        const tokenSymbol = document.getElementById('tokenSymbol');
+        const tokenDescription = document.getElementById('tokenDescription');
+        const tokenSupply = document.getElementById('tokenSupply');
+        const tokenFee = document.getElementById('tokenFee');
+
+        const previewName = document.getElementById('previewName');
+        const previewDescription = document.getElementById('previewDescription');
+        const previewSupply = document.getElementById('previewSupply');
+        const previewFee = document.getElementById('previewFee');
+
+        function formatNumber(num) {
+            if (!num) return '—';
+            const n = parseInt(num);
+            if (n >= 1e9) return (n / 1e9).toFixed(1) + 'B';
+            if (n >= 1e6) return (n / 1e6).toFixed(1) + 'M';
+            if (n >= 1e3) return (n / 1e3).toFixed(1) + 'K';
+            return n.toLocaleString();
+        }
+
+        tokenName.addEventListener('input', (e) => {
+            const name = e.target.value.trim();
+            previewName.textContent = name || 'YOUR TOKEN';
+        });
+
+        tokenSymbol.addEventListener('input', (e) => {
+            const symbol = e.target.value.trim().toUpperCase();
+            if (symbol) {
+                previewName.textContent = '$' + symbol;
+            }
+        });
+
+        tokenDescription.addEventListener('input', (e) => {
+            const desc = e.target.value.trim();
+            previewDescription.textContent = desc || 'your token description will appear here...';
+        });
+
+        tokenSupply.addEventListener('input', (e) => {
+            previewSupply.textContent = formatNumber(e.target.value);
+        });
+
+        tokenFee.addEventListener('input', (e) => {
+            const fee = e.target.value || '1';
+            previewFee.textContent = fee + '%';
+        });
+
+        // Form Submission
+        const createForm = document.getElementById('tokenForm');
+        if (createForm) {
+            createForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Token creation coming soon. Connect your wallet to proceed.');
+            });
+        }
+
+        // Connect Wallet
+        const connectBtn = document.querySelector('.connect-btn');
+        connectBtn.addEventListener('click', () => {
+            alert('Wallet connection coming soon.');
+        });
+
+        // Trade Buttons
+        const tradeBtns = document.querySelectorAll('.btn-primary');
+        tradeBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                alert('Trading coming soon.');
+            });
+        });
+    </script>
+</body>
+</html>
